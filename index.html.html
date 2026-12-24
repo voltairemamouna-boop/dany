@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Votez Brice LOUBAYI — Présidence de l'Amicale des Étudiants | ESGIB Dakar</title>
+  <meta name="description" content="Plateforme électorale officielle de Brice Loubayi et La Coalition pour les élections présidentielles de l'Amicale des étudiants de l'ESGIB (École Supérieure de Génie Industriel et Biologique de Dakar)." />
+
+  <!-- Polices institutionnelles Google Fonts : Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bordeaux: {
+              DEFAULT: '#6B0F1A',
+              dark: '#4E0A12'
+            },
+            or: '#C5A059',
+            blanc: '#FFFFFF',
+            ivoire: '#FAF8F5'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bordeaux: #6B0F1A;
+      --bordeaux-dark: #4E0A12;
+      --or: #C5A059;
+      --blanc: #FFFFFF;
+      --ivoire: #FAF8F5;
+    }
+
+    body {
+      background-color: var(--ivoire);
+      color: var(--bordeaux-dark);
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    .gold-rule {
+      width: 64px;
+      height: 1.5px;
+      background-color: var(--or);
+    }
+
+    .shadow-soft {
+      box-shadow: 0 18px 42px -24px rgba(78, 10, 18, 0.22);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--ivoire); }
+    ::-webkit-scrollbar-thumb { background: var(--bordeaux); border-radius: 4px; }
+
+    /* Micro-interactions et barre de progression dorée */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--bordeaux), var(--or));
+      z-index: 70;
+      transition: width 0.08s linear;
+    }
+
+    .card-hover {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 22px 44px -22px rgba(78, 10, 18, 0.28);
+      border-color: var(--or);
+    }
+
+    nav a.nav-active {
+      color: var(--bordeaux);
+      font-weight: 600;
+      position: relative;
+    }
+    nav a.nav-active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 2px;
+      background-color: var(--or);
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body class="bg-ivoire text-bordeaux-dark antialiased overflow-x-hidden">
+  <!-- Barre de progression de lecture -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       BARRE DE NAVIGATION FIXE INSTITUTIONNELLE
+  ========================================================== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-blanc/95 backdrop-blur-md border-b border-or/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo officiel ESGIB -->
+        <div class="flex items-center gap-3">
+          <label for="upload-logo-direct" title="Appuyez pour ajouter ou changer le logo officiel ESGIB" class="group relative w-11 h-11 rounded-full overflow-hidden border border-or bg-blanc flex items-center justify-center shrink-0 cursor-pointer focus-within:ring-2 focus-within:ring-or">
+            <img
+              data-media="logo"
+              src="assets/GEM_PHOTO_442EBDAE-25D6-448B-85BE-6A275A041635_L0_001_recent_photo_6A105562-51B7-46DF-8CB0-45E9934A8F00.jpg"
+              alt="Logo officiel ESGIB — École Supérieure de Génie Industriel et Biologique — ESGIB - DAKAR — LA LUMIÈRE DU SAVOIR"
+              class="w-full h-full object-cover"
+              onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+            />
+            <svg class="hidden w-full h-full p-0.5" viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="46" fill="#6B0F1A" stroke="#C5A059" stroke-width="2.5" />
+              <circle cx="50" cy="48" r="33" fill="#FFFFFF" stroke="#6B0F1A" stroke-width="3" />
+              <path d="M44 62 L56 62 L52 46 L48 46 Z" fill="#6B0F1A" />
+              <rect x="41" y="62" width="18" height="4" rx="1" fill="#C5A059" />
+              <circle cx="50" cy="39" r="6" fill="#C5A059" />
+              <text x="50" y="88" text-anchor="middle" font-size="7.5" font-weight="700" fill="#FFFFFF" letter-spacing="0.6">LA LUMIÈRE DU SAVOIR</text>
+            </svg>
+            <span data-badge="logo" class="hidden media-badge absolute inset-0 bg-bordeaux-dark/70 text-blanc text-[8px] font-semibold uppercase items-center justify-center opacity-0 group-hover:opacity-100 transition">Edit</span>
+            <input id="upload-logo-direct" type="file" accept="image/*" data-file-target="logo" class="sr-only" />
+          </label>
+          <a href="#accueil" class="leading-tight focus:outline-none focus:ring-2 focus:ring-or rounded-lg p-1" aria-label="Accueil ESGIB Dakar">
+            <span class="block font-serif font-bold text-base sm:text-lg text-bordeaux tracking-wide">ESGIB — Dakar</span>
+            <span class="block text-[10px] uppercase tracking-[0.16em] text-or font-semibold">La Lumière du Savoir</span>
+          </a>
+        </div>
+
+        <!-- Liens de navigation (ordinateur) -->
+        <nav id="desktop-nav" class="hidden xl:flex items-center gap-5 text-sm font-medium text-bordeaux-dark" aria-label="Navigation principale">
+          <a href="#accueil" class="hover:text-bordeaux transition">Accueil</a>
+          <a href="#vision" class="hover:text-bordeaux transition">Vision</a>
+          <a href="#programme" class="hover:text-bordeaux transition">Programme</a>
+          <a href="#vie-etudiante" class="hover:text-bordeaux transition">Vie étudiante</a>
+          <a href="#esgib-one" class="hover:text-bordeaux transition">ESGIB ONE</a>
+          <a href="#inscription" class="hover:text-bordeaux transition">Inscription</a>
+          <a href="#votre-voix" class="hover:text-bordeaux transition">Votre voix</a>
+          <a href="#video" class="hover:text-bordeaux transition">Vidéo</a>
+          <a href="#votre-voix" class="ml-2 inline-flex items-center px-5 py-2.5 rounded-full bg-bordeaux text-blanc text-xs uppercase tracking-[0.12em] font-semibold border border-or hover:bg-bordeaux-dark transition">
+            Participer
+          </a>
+        </nav>
+
+        <!-- Bouton menu mobile -->
+        <button id="mobile-menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" class="xl:hidden p-2.5 rounded-lg border border-bordeaux/20 text-bordeaux hover:bg-ivoire transition">
+          <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="icon-close" class="hidden w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu mobile déroulant -->
+    <div id="mobile-menu" class="hidden xl:hidden bg-blanc border-t border-or/30 shadow-soft">
+      <nav class="px-6 py-5 flex flex-col gap-2.5 text-sm font-medium text-bordeaux-dark" aria-label="Navigation mobile">
+        <a href="#accueil" class="mobile-link py-1.5 border-b border-ivoire hover:text-bordeaux">Accueil</a>
+        <a href="#vision" class="mobile-link py-1.5 border-b border-ivoire hover:text-bordeaux">Vision</a>
+        <a href="#programme" class="mobile-link py-1.5 border-b border-ivoire hover:text-bordeaux">Programme</a>
+        <a href="#vie-etudiante" class="mobile-link py-1.5 border-b border-ivoire hover:text-bordeaux">Vie étudiante</a>
+        <a href="#esgib-one" class="mobile-link py-1.5 border-b border-ivoire hover:text-bordeaux">ESGIB ONE</a>
+        <a href="#inscription" class="mobile-link py-1.5 border-b border-ivoire hover:text-bordeaux">Inscription</a>
+        <a href="#votre-voix" class="mobile-link py-1.5 border-b border-ivoire hover:text-bordeaux">Votre voix</a>
+        <a href="#video" class="mobile-link py-1.5 hover:text-bordeaux">Vidéo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pt-20">
+
+    <!-- =========================================================
+         SECTION 1 : ACCUEIL (HERO)
+    ========================================================== -->
+    <section id="accueil" class="bg-blanc border-b border-or/35">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 lg:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div class="lg:col-span-7 space-y-6 reveal is-visible">
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-ivoire border border-or text-bordeaux text-[11px] font-semibold uppercase tracking-[0.14em]">
+              <span class="w-1.5 h-1.5 rounded-full bg-or"></span>
+              Élections Présidentielles de l'Amicale des Étudiants
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-bordeaux tracking-tight leading-[1.08]">
+              Votez <span class="text-bordeaux-dark">Brice LOUBAYI</span><br />
+              <span class="text-2xl sm:text-3xl lg:text-4xl font-semibold text-bordeaux/90">à la Présidence de l'Amicale</span>
+            </h1>
+
+            <div class="space-y-2.5 pt-1">
+              <p class="font-serif italic text-xl sm:text-2xl text-or leading-snug">
+                « Aujourd’hui nous sommes le changement, mais vous êtes l’évolution. »
+              </p>
+              <p class="text-sm sm:text-base font-bold uppercase tracking-[0.12em] text-bordeaux-dark">
+                Pour une ESGIB unie, plus forte et plus utile
+              </p>
+            </div>
+
+            <div class="gold-rule"></div>
+
+            <p class="text-base text-bordeaux-dark/80 leading-relaxed max-w-2xl">
+              École Supérieure de Génie Industriel et Biologique de Dakar — Une initiative de <strong>La Coalition</strong> pour une amicale moderne, transparente, solidaire et résolument tournée vers votre réussite.
+            </p>
+
+            <div class="flex flex-wrap gap-4 pt-2">
+              <a href="#programme" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-bordeaux text-blanc text-sm font-semibold border border-or hover:bg-bordeaux-dark transition">
+                Découvrir le Programme
+              </a>
+              <a href="#esgib-one" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-blanc text-bordeaux text-sm font-semibold border border-bordeaux hover:bg-ivoire transition">
+                Découvrir ESGIB ONE
+              </a>
+            </div>
+          </div>
+
+          <!-- Grand cadre portrait officiel cliquable directement -->
+          <div class="lg:col-span-5 reveal is-visible">
+            <div class="relative mx-auto max-w-sm">
+              <div class="absolute -bottom-3 -right-3 w-full h-full rounded-2xl border-2 border-or/70 pointer-events-none" aria-hidden="true"></div>
+              <div class="relative rounded-2xl bg-ivoire p-2.5 border border-or shadow-soft">
+                <label for="upload-portrait-direct" class="group relative block aspect-[3/4] w-full rounded-xl overflow-hidden bg-bordeaux-dark cursor-pointer">
+                  <img
+                    data-media="portrait"
+                    src="assets/brice-loubayi.jpg"
+                    alt="Photographie officielle de Brice LOUBAYI — Candidat à la présidence de l'Amicale ESGIB"
+                    class="w-full h-full object-cover object-top"
+                    onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                  />
+                  <div class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-7 bg-bordeaux-dark text-blanc">
+                    <div class="w-20 h-20 rounded-full border border-or flex items-center justify-center mb-4">
+                      <span class="font-serif text-3xl font-bold text-or">BL</span>
+                    </div>
+                    <p class="font-serif text-2xl font-semibold">Brice LOUBAYI</p>
+                    <p class="text-[11px] uppercase tracking-[0.18em] text-or mt-1">Photo officielle</p>
+                    <div class="gold-rule my-4"></div>
+                    <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blanc text-bordeaux text-xs font-semibold border border-or shadow-soft group-hover:bg-ivoire transition">
+                      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
+                      Appuyez ici pour ajouter la photo de Brice
+                    </span>
+                  </div>
+                  <span data-badge="portrait" class="hidden absolute top-3 right-3 px-3 py-1 rounded-full bg-bordeaux-dark/80 text-blanc text-[10px] font-semibold border border-or/80 backdrop-blur-sm">
+                    Changer
+                  </span>
+                  <input id="upload-portrait-direct" type="file" accept="image/*" data-file-target="portrait" class="sr-only" />
+                </label>
+                <div class="px-2 pt-3 pb-1 flex items-center justify-between">
+                  <div>
+                    <p class="font-serif font-bold text-bordeaux text-base">Brice LOUBAYI</p>
+                    <p class="text-xs text-bordeaux-dark/70">La Coalition • ESGIB Dakar</p>
+                  </div>
+                  <span class="text-[10px] uppercase tracking-[0.14em] px-2.5 py-1 rounded-full border border-or text-or font-semibold">Candidat</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2 : NOTRE VISION & LA COALITION
+    ========================================================== -->
+    <section id="vision" class="py-20 lg:py-24 bg-ivoire border-b border-or/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-6 space-y-8 reveal">
+            <div>
+              <p class="text-xs uppercase tracking-[0.22em] text-or font-semibold">Notre Ambition</p>
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-bordeaux mt-2">Notre Vision &amp; La Coalition</h2>
+              <div class="gold-rule my-5"></div>
+              <blockquote class="text-base sm:text-lg text-bordeaux-dark leading-relaxed">
+                « Bâtir une amicale moderne, inclusive, solidaire et proactive, au service de la réussite académique, de l’épanouissement personnel et du développement professionnel de tous les étudiants de l’ESGIB. »
+              </blockquote>
+            </div>
+
+            <!-- Les 6 Valeurs -->
+            <div>
+              <h3 class="text-xs uppercase tracking-[0.2em] text-bordeaux font-semibold mb-3">Nos Valeurs</h3>
+              <div class="flex flex-wrap gap-2.5">
+                <span class="px-4 py-1.5 rounded-full bg-blanc border border-or text-bordeaux text-xs font-semibold">Solidarité</span>
+                <span class="px-4 py-1.5 rounded-full bg-blanc border border-or text-bordeaux text-xs font-semibold">Transparence</span>
+                <span class="px-4 py-1.5 rounded-full bg-blanc border border-or text-bordeaux text-xs font-semibold">Engagement</span>
+                <span class="px-4 py-1.5 rounded-full bg-blanc border border-or text-bordeaux text-xs font-semibold">Innovation</span>
+                <span class="px-4 py-1.5 rounded-full bg-blanc border border-or text-bordeaux text-xs font-semibold">Inclusion</span>
+                <span class="px-4 py-1.5 rounded-full bg-blanc border border-or text-bordeaux text-xs font-semibold">Excellence</span>
+              </div>
+            </div>
+
+            <!-- Les 4 engagements Pour Une Amicale -->
+            <div class="rounded-2xl bg-blanc p-6 sm:p-7 border border-or/55 shadow-soft">
+              <h3 class="font-serif text-xl font-bold text-bordeaux mb-4">Pour Une Amicale</h3>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm text-bordeaux-dark">
+                <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-or mt-2 shrink-0"></span><span>Plus proche des étudiants</span></li>
+                <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-or mt-2 shrink-0"></span><span>Plus dynamique et structurée</span></li>
+                <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-or mt-2 shrink-0"></span><span>Plus ouverte sur le monde professionnel</span></li>
+                <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-or mt-2 shrink-0"></span><span>Au service de votre réussite</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Cadre photo d'équipe & programme synthétique cliquable directement -->
+          <div class="lg:col-span-6 reveal">
+            <div class="rounded-2xl bg-blanc p-3 border border-or shadow-soft">
+              <label for="upload-equipe-direct" class="group relative block aspect-[4/3] w-full rounded-xl overflow-hidden bg-bordeaux-dark cursor-pointer">
+                <img
+                  data-media="equipe"
+                  src="assets/equipe-coalition.jpg"
+                  alt="Photographie de groupe de La Coalition et programme synthétique — ESGIB Dakar"
+                  class="w-full h-full object-cover object-top"
+                  onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                />
+                <div class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-bordeaux-dark text-blanc">
+                  <svg class="w-12 h-12 text-or mb-3" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m9-4a4 4 0 11-8 0 4 4 0 018 0zm6 3a3 3 0 11-6 0 3 3 0 016 0zM8 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  <p class="font-serif text-xl font-semibold mb-4">La Coalition — Photo d'équipe</p>
+                  <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blanc text-bordeaux text-xs font-semibold border border-or shadow-soft group-hover:bg-ivoire transition">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
+                    Appuyez ici pour ajouter la photo d'équipe
+                  </span>
+                </div>
+                <span data-badge="equipe" class="hidden absolute top-3 right-3 px-3 py-1 rounded-full bg-bordeaux-dark/80 text-blanc text-[10px] font-semibold border border-or/80 backdrop-blur-sm">
+                  Changer
+                </span>
+                <input id="upload-equipe-direct" type="file" accept="image/*" data-file-target="equipe" class="sr-only" />
+              </label>
+              <p class="text-xs text-center text-bordeaux font-serif italic font-semibold pt-3 pb-1">
+                « Une ESGIB unie, plus forte et plus utile »
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3 : LES 8 AXES DE NOTRE PROGRAMME (AVEC FILTRE)
+    ========================================================== -->
+    <section id="programme" class="py-20 lg:py-28 bg-blanc border-b border-or/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+          <div class="max-w-2xl">
+            <p class="text-xs uppercase tracking-[0.22em] text-or font-semibold">Programme Électoral Officiel</p>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-bordeaux mt-2">
+              Les 8 Axes de Notre Programme
+            </h2>
+            <div class="gold-rule mt-5"></div>
+          </div>
+
+          <!-- Filtres interactifs par thème -->
+          <div id="programme-filters" class="flex flex-wrap gap-2" role="group" aria-label="Filtrer les axes par thème"></div>
+        </div>
+
+        <div id="axes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4 : NOS ACTIVITÉS ANNEXES & ÉVÉNEMENTS MAJEURS
+    ========================================================== -->
+    <section id="vie-etudiante" class="py-20 lg:py-28 bg-ivoire border-b border-or/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center mb-14 reveal">
+          <p class="text-xs uppercase tracking-[0.22em] text-or font-semibold">Vie Étudiante</p>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-bordeaux mt-2">
+            Nos Activités Annexes &amp; Événements Majeurs
+          </h2>
+          <div class="gold-rule mx-auto my-5"></div>
+          <p class="text-base sm:text-lg text-bordeaux-dark/80">
+            Une vie étudiante riche, dynamique et fédératrice pour tous les étudiants de l’ESGIB.
+          </p>
+        </div>
+
+        <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-12">
+          <!-- Autres Temps Forts -->
+          <div class="reveal rounded-2xl bg-bordeaux text-blanc p-8 border border-or shadow-soft">
+            <h3 class="font-serif text-2xl font-bold">Autres Temps Forts</h3>
+            <div class="gold-rule my-4"></div>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm text-blanc/90">
+              <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-or mt-2 shrink-0"></span><span>Rencontres inter-filières GB–GIC–GIA–QHSE</span></li>
+              <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-or mt-2 shrink-0"></span><span>Journées carrières et stages</span></li>
+              <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-or mt-2 shrink-0"></span><span>Ateliers d'innovation et projets</span></li>
+              <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-or mt-2 shrink-0"></span><span>Visites académiques et industrielles</span></li>
+              <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-or mt-2 shrink-0"></span><span>Soirées culturelles et étudiantes</span></li>
+              <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-or mt-2 shrink-0"></span><span>Journées de solidarité et bénévolat</span></li>
+              <li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-or mt-2 shrink-0"></span><span>Journée relax</span></li>
+            </ul>
+          </div>
+
+          <!-- Impact Attendu -->
+          <div class="reveal rounded-2xl bg-blanc p-8 border border-or shadow-soft">
+            <h3 class="font-serif text-2xl font-bold text-bordeaux">Impact Attendu</h3>
+            <div class="gold-rule my-4"></div>
+            <ul class="space-y-3 text-sm sm:text-base text-bordeaux-dark">
+              <li class="flex items-start gap-3"><span class="text-or font-serif font-bold">✦</span><span>Plus de cohésion et de fraternité</span></li>
+              <li class="flex items-start gap-3"><span class="text-or font-serif font-bold">✦</span><span>Un meilleur réseau (étudiants – Alumni – partenaires)</span></li>
+              <li class="flex items-start gap-3"><span class="text-or font-serif font-bold">✦</span><span>Des compétences pratiques et professionnelles renforcées</span></li>
+              <li class="flex items-start gap-3"><span class="text-or font-serif font-bold">✦</span><span>Une vie associative dynamique et inclusive</span></li>
+              <li class="flex items-start gap-3"><span class="text-or font-serif font-bold">✦</span><span>Une image plus rayonnante de l’ESGIB</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5 : ESGIB ONE + LECTEUR VIDÉO PUBLICITAIRE
+    ========================================================== -->
+    <section id="esgib-one" class="py-20 lg:py-28 bg-blanc border-b border-or/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center reveal">
+          <div class="inline-flex items-center justify-center w-16 h-16 rounded-full overflow-hidden border-2 border-or bg-bordeaux-dark mb-4 shadow-soft">
+            <img
+              data-media="logo"
+              src="assets/GEM_PHOTO_442EBDAE-25D6-448B-85BE-6A275A041635_L0_001_recent_photo_6A105562-51B7-46DF-8CB0-45E9934A8F00.jpg"
+              alt="Logo officiel ESGIB — École Supérieure de Génie Industriel et Biologique — Dakar"
+              class="w-full h-full object-cover"
+              onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+            />
+            <span class="hidden font-serif text-xs font-bold text-blanc">ESGIB</span>
+          </div>
+          <p class="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-or font-semibold">
+            Une initiative de La Coalition : Pour les étudiants, par les étudiants
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-bordeaux mt-3">ESGIB ONE</h2>
+          <p class="text-sm sm:text-base font-semibold text-bordeaux-dark/80 mt-2">La première application 100 % ESGIB</p>
+          <div class="gold-rule mx-auto my-5"></div>
+          <p class="text-base text-bordeaux-dark/85">
+            Un espace numérique commun pour accompagner les étudiants dans leurs études, leurs démarches, leurs échanges et leur avenir professionnel.
+          </p>
+        </div>
+
+        <!-- Onglets interactifs des 6 espaces officiels -->
+        <div id="esgib-tabs" class="flex flex-wrap justify-center gap-2.5 mt-10 mb-8 reveal" role="tablist" aria-label="Les 6 espaces ESGIB ONE"></div>
+        <div id="esgib-tab-panel" class="max-w-4xl mx-auto mb-16 reveal"></div>
+
+        <!-- Lecteur vidéo officiel dédié à la publicité ESGIB ONE (assets/video_1.mp4) -->
+        <div class="max-w-4xl mx-auto reveal">
+          <div class="text-center mb-6">
+            <p class="text-xs uppercase tracking-[0.2em] text-or font-semibold">Présentation Vidéo Officielle</p>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-bordeaux mt-1">Publicité ESGIB ONE</h3>
+          </div>
+          <div class="rounded-2xl bg-bordeaux p-3 sm:p-4 border border-or shadow-soft">
+            <div class="relative aspect-video w-full rounded-xl overflow-hidden bg-bordeaux-dark border border-or/30">
+              <video data-media="video-1" controls playsinline preload="metadata" class="w-full h-full object-contain bg-bordeaux-dark hidden">
+                <source src="assets/video_1.mp4" type="video/mp4" />
+                Votre navigateur ne prend pas en charge la lecture vidéo HTML5.
+              </video>
+              <label for="upload-video-1-direct" data-video-overlay="video-1" class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-bordeaux-dark text-blanc cursor-pointer group">
+                <div class="w-16 h-16 rounded-full border-2 border-or flex items-center justify-center mb-4 group-hover:scale-105 transition">
+                  <svg class="w-7 h-7 text-or ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+                <p class="font-serif text-xl font-semibold">Publicité ESGIB ONE</p>
+                <p class="text-xs text-or/90 mt-1 mb-4">Appuyez pour charger votre vidéo depuis l'appareil</p>
+                <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blanc text-bordeaux text-xs font-semibold border border-or shadow-soft group-hover:bg-ivoire transition">
+                  Sélectionner la vidéo (.mp4)
+                </span>
+              </label>
+              <label for="upload-video-1-direct" data-badge="video-1" class="hidden absolute top-3 right-3 z-10 px-3 py-1 rounded-full bg-bordeaux-dark/80 text-blanc text-[10px] font-semibold border border-or/80 backdrop-blur-sm cursor-pointer hover:bg-bordeaux">
+                Changer
+              </label>
+              <input id="upload-video-1-direct" type="file" accept="video/mp4,video/webm,video/quicktime,video/*" data-file-target="video-1" class="sr-only" />
+            </div>
+            <p class="text-xs text-or text-center mt-3">Fichier vidéo : <code>assets/video_1.mp4</code></p>
+          </div>
+
+          <!-- Slogans officiels ESGIB ONE -->
+          <div class="mt-8 rounded-2xl bg-ivoire border border-or p-7 text-center space-y-2.5">
+            <p class="text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-bordeaux">
+              PLUS D’OPPORTUNITÉS • PLUS DE LIENS • PLUS D’AVENIR
+            </p>
+            <p class="font-serif italic text-lg sm:text-xl text-or">
+              « La Coalition innove pour une ESGIB connectée, solidaire et ambitieuse. »
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 6 : FONCTIONNEMENT DE L'INSCRIPTION À ESGIB ONE
+    ========================================================== -->
+    <section id="inscription" class="py-20 lg:py-24 bg-ivoire border-b border-or/30">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12 reveal">
+          <p class="text-xs uppercase tracking-[0.22em] text-or font-semibold">Accès Sécurisé</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-bordeaux mt-2">
+            Fonctionnement de l’inscription à ESGIB ONE
+          </h2>
+          <div class="gold-rule mx-auto mt-5"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative reveal">
+          <div class="hidden md:block absolute top-8 left-[18%] right-[18%] h-px bg-or" aria-hidden="true"></div>
+
+          <div class="relative rounded-2xl bg-blanc p-7 border border-or/50 shadow-soft text-center flex flex-col items-center">
+            <div class="w-16 h-16 rounded-full bg-ivoire border-2 border-or text-bordeaux font-serif text-xl font-bold flex items-center justify-center mb-5 z-10">1</div>
+            <h3 class="font-serif text-lg font-bold text-bordeaux">Inscription par e-mail personnel</h3>
+            <p class="text-xs sm:text-sm text-bordeaux-dark/80 mt-2">Création de votre compte étudiant à partir de votre adresse e-mail personnelle.</p>
+          </div>
+
+          <div class="relative rounded-2xl bg-blanc p-7 border border-or/50 shadow-soft text-center flex flex-col items-center">
+            <div class="w-16 h-16 rounded-full bg-ivoire border-2 border-or text-bordeaux font-serif text-xl font-bold flex items-center justify-center mb-5 z-10">2</div>
+            <h3 class="font-serif text-lg font-bold text-bordeaux">Validation manuelle des comptes</h3>
+            <p class="text-xs sm:text-sm text-bordeaux-dark/80 mt-2">Vérification rigoureuse de l'identité afin de garantir un espace réservé aux étudiants.</p>
+          </div>
+
+          <div class="relative rounded-2xl bg-bordeaux text-blanc p-7 border border-or shadow-soft text-center flex flex-col items-center">
+            <div class="w-16 h-16 rounded-full bg-blanc border-2 border-or text-bordeaux font-serif text-xl font-bold flex items-center justify-center mb-5 z-10">3</div>
+            <h3 class="font-serif text-lg font-bold text-blanc">Attribution d’un matricule étudiant</h3>
+            <p class="text-xs sm:text-sm text-blanc/85 mt-2">Réception de votre identifiant unique donnant accès aux six espaces de l'application.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 7 : ESPACE PARTICIPATIF (FIREBASE FIRESTORE)
+    ========================================================== -->
+    <section id="votre-voix" class="py-20 lg:py-28 bg-blanc border-b border-or/30">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12 reveal">
+          <p class="text-xs uppercase tracking-[0.22em] text-or font-semibold">Espace Participatif</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-bordeaux mt-2">
+            TA VOIX COMPTE POUR L’AVENIR DE L’ESGIB !
+          </h2>
+          <div class="gold-rule mx-auto my-5"></div>
+          <p class="text-sm sm:text-base text-bordeaux-dark/80 max-w-2xl mx-auto">
+            Partagez vos idées, suggestions, difficultés ou propositions d’amélioration. Vos messages sont enregistrés en toute sécurité pour l’équipe de campagne.
+          </p>
+        </div>
+
+        <form id="contribution-form" novalidate class="reveal rounded-2xl bg-ivoire border border-or/60 p-6 sm:p-10 shadow-soft space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-bordeaux/10">
+            <label class="inline-flex items-center gap-2.5 text-sm font-medium text-bordeaux-dark cursor-pointer">
+              <input id="contrib-anon" type="checkbox" class="w-4 h-4 accent-[#6B0F1A] rounded" />
+              Envoyer de manière anonyme
+            </label>
+            <button id="open-admin-btn" type="button" class="text-xs font-semibold text-bordeaux underline hover:text-or transition">
+              Espace réservé au Bureau
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="contrib-name" class="block text-sm font-medium text-bordeaux-dark mb-1.5">Nom &amp; Prénom (optionnel)</label>
+              <input id="contrib-name" type="text" placeholder="Ex : Aminata Diop" class="w-full px-4 py-3 rounded-xl bg-blanc border border-bordeaux/20 text-sm focus:outline-none focus:ring-2 focus:ring-or disabled:opacity-50" />
+            </div>
+            <div>
+              <label for="contrib-email" class="block text-sm font-medium text-bordeaux-dark mb-1.5">E-mail (optionnel)</label>
+              <input id="contrib-email" type="email" placeholder="exemple@email.com" class="w-full px-4 py-3 rounded-xl bg-blanc border border-bordeaux/20 text-sm focus:outline-none focus:ring-2 focus:ring-or disabled:opacity-50" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <div>
+              <label for="contrib-filiere" class="block text-sm font-medium text-bordeaux-dark mb-1.5">Filière <span class="text-bordeaux">*</span></label>
+              <select id="contrib-filiere" required class="w-full px-4 py-3 rounded-xl bg-blanc border border-bordeaux/20 text-sm focus:outline-none focus:ring-2 focus:ring-or">
+                <option value="">Sélectionner...</option>
+                <option value="GB">GB</option>
+                <option value="GIC">GIC</option>
+                <option value="GIA">GIA</option>
+                <option value="QHSE">QHSE</option>
+              </select>
+            </div>
+            <div>
+              <label for="contrib-niveau" class="block text-sm font-medium text-bordeaux-dark mb-1.5">Niveau <span class="text-bordeaux">*</span></label>
+              <select id="contrib-niveau" required class="w-full px-4 py-3 rounded-xl bg-blanc border border-bordeaux/20 text-sm focus:outline-none focus:ring-2 focus:ring-or">
+                <option value="">Sélectionner...</option>
+                <option value="L1">L1</option>
+                <option value="L2">L2</option>
+                <option value="L3">L3</option>
+              </select>
+            </div>
+            <div>
+              <label for="contrib-categorie" class="block text-sm font-medium text-bordeaux-dark mb-1.5">Catégorie <span class="text-bordeaux">*</span></label>
+              <select id="contrib-categorie" required class="w-full px-4 py-3 rounded-xl bg-blanc border border-bordeaux/20 text-sm focus:outline-none focus:ring-2 focus:ring-or">
+                <option value="">Sélectionner...</option>
+                <option value="Idée">Idée</option>
+                <option value="Suggestion">Suggestion</option>
+                <option value="Difficulté">Difficulté</option>
+                <option value="Proposition d'amélioration">Proposition d'amélioration</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="contrib-message" class="block text-sm font-medium text-bordeaux-dark mb-1.5">Votre message <span class="text-bordeaux">*</span></label>
+            <textarea id="contrib-message" rows="5" required placeholder="Partagez votre idée, suggestion ou difficulté (minimum 10 caractères)..." class="w-full px-4 py-3 rounded-xl bg-blanc border border-bordeaux/20 text-sm focus:outline-none focus:ring-2 focus:ring-or resize-y"></textarea>
+          </div>
+
+          <div id="contrib-feedback" class="hidden rounded-xl p-4 border text-sm"></div>
+
+          <div class="flex justify-end">
+            <button id="contrib-submit-btn" type="submit" class="px-8 py-3.5 rounded-full bg-bordeaux text-blanc text-sm font-semibold border border-or hover:bg-bordeaux-dark transition disabled:opacity-60">
+              Envoyer ma contribution
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 8 : VIDÉO ORIGINALE DE CLÔTURE
+    ========================================================== -->
+    <section id="video" class="py-20 lg:py-24 bg-ivoire border-b border-or/30">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10 reveal">
+          <p class="text-xs uppercase tracking-[0.22em] text-or font-semibold">Message Officiel</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-bordeaux mt-2">
+            Vidéo Originale de Clôture
+          </h2>
+          <div class="gold-rule mx-auto my-5"></div>
+          <p class="font-serif italic text-lg sm:text-xl text-bordeaux-dark">
+            « Le changement c’est nous, mais l’évolution c’est vous. »
+          </p>
+        </div>
+
+        <div class="reveal rounded-2xl bg-bordeaux p-3 sm:p-4 border border-or shadow-soft">
+          <div class="relative aspect-video w-full rounded-xl overflow-hidden bg-bordeaux-dark">
+            <video data-media="video-2" controls playsinline preload="metadata" class="w-full h-full object-contain bg-bordeaux-dark hidden">
+              <source src="assets/video_2.mov" type="video/quicktime" />
+              <source src="assets/video_2.mov" type="video/mp4" />
+              Votre navigateur ne prend pas en charge la lecture vidéo HTML5.
+            </video>
+            <label for="upload-video-2-direct" data-video-overlay="video-2" class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-bordeaux-dark text-blanc cursor-pointer group">
+              <div class="w-16 h-16 rounded-full border-2 border-or flex items-center justify-center mb-4 group-hover:scale-105 transition">
+                <svg class="w-7 h-7 text-or ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <p class="font-serif text-xl font-semibold">Vidéo Originale de Clôture</p>
+              <p class="text-xs text-or/90 mt-1 mb-4">Appuyez pour charger votre vidéo depuis l'appareil</p>
+              <span class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blanc text-bordeaux text-xs font-semibold border border-or shadow-soft group-hover:bg-ivoire transition">
+                Sélectionner la vidéo (.mov / .mp4)
+              </span>
+            </label>
+            <label for="upload-video-2-direct" data-badge="video-2" class="hidden absolute top-3 right-3 z-10 px-3 py-1 rounded-full bg-bordeaux-dark/80 text-blanc text-[10px] font-semibold border border-or/80 backdrop-blur-sm cursor-pointer hover:bg-bordeaux">
+              Changer
+            </label>
+            <input id="upload-video-2-direct" type="file" accept="video/quicktime,video/mp4,video/webm,video/*" data-file-target="video-2" class="sr-only" />
+          </div>
+          <p class="text-xs text-or text-center mt-3">Discours officiel de Brice LOUBAYI &amp; La Coalition — <code>assets/video_2.mov</code></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       SECTION 9 : PIED DE PAGE INSTITUTIONNEL
+  ========================================================== -->
+  <footer class="bg-bordeaux text-blanc pt-14 pb-10 border-t-2 border-or">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-10 border-b border-or/30">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-full overflow-hidden border border-or bg-bordeaux-dark flex items-center justify-center shrink-0">
+            <img
+              data-media="logo"
+              src="assets/GEM_PHOTO_442EBDAE-25D6-448B-85BE-6A275A041635_L0_001_recent_photo_6A105562-51B7-46DF-8CB0-45E9934A8F00.jpg"
+              alt="Logo officiel ESGIB — La Lumière du Savoir"
+              class="w-full h-full object-cover"
+              onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+            />
+            <svg class="hidden w-full h-full p-0.5" viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="46" fill="#6B0F1A" stroke="#C5A059" stroke-width="2.5" />
+              <circle cx="50" cy="48" r="33" fill="#FFFFFF" stroke="#6B0F1A" stroke-width="3" />
+              <text x="50" y="54" text-anchor="middle" font-size="14" font-weight="700" fill="#6B0F1A" font-family="Playfair Display, serif">ESGIB</text>
+              <text x="50" y="68" text-anchor="middle" font-size="7.5" font-weight="600" fill="#C5A059" letter-spacing="0.8">DAKAR</text>
+            </svg>
+          </div>
+          <div>
+            <p class="font-serif font-bold text-lg text-blanc">ESGIB Dakar</p>
+            <p class="text-[11px] uppercase tracking-[0.18em] text-or">La Lumière du Savoir</p>
+          </div>
+        </div>
+
+        <p class="font-serif italic text-base sm:text-lg text-blanc text-center">
+          « Une initiative de La Coalition — Dakar, Sénégal »
+        </p>
+
+        <button id="open-media-drawer-btn" type="button" class="px-5 py-2.5 rounded-full border border-or text-or text-xs font-semibold hover:bg-blanc/10 transition">
+          Prévisualiser les médias locaux
+        </button>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-blanc/75">
+        <p>© 2026 Brice LOUBAYI &amp; La Coalition — Amicale des étudiants de l’ESGIB, Dakar.</p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#accueil" class="hover:text-or transition">Accueil</a>
+          <a href="#vision" class="hover:text-or transition">Vision</a>
+          <a href="#programme" class="hover:text-or transition">Programme</a>
+          <a href="#esgib-one" class="hover:text-or transition">ESGIB ONE</a>
+          <a href="#votre-voix" class="hover:text-or transition">Votre voix</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bouton retour en haut discret -->
+  <button
+    id="back-to-top"
+    type="button"
+    aria-label="Revenir en haut de la page"
+    class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-bordeaux text-or border border-or shadow-soft flex items-center justify-center opacity-0 pointer-events-none translate-y-3 transition-all duration-300 hover:bg-bordeaux-dark"
+  >
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- =========================================================
+       MODALE : PRÉVISUALISER LES MÉDIAS LOCAUX
+  ========================================================== -->
+  <div id="media-modal" class="hidden fixed inset-0 z-[60] bg-bordeaux-dark/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="media-modal-title">
+    <div class="bg-blanc w-full max-w-xl rounded-2xl border border-or shadow-soft overflow-hidden">
+      <div class="px-6 py-4 bg-bordeaux text-blanc flex items-center justify-between">
+        <div>
+          <h2 id="media-modal-title" class="font-serif text-xl font-bold">Prévisualiser les médias locaux</h2>
+          <p class="text-xs text-or mt-0.5">Sélectionnez vos 3 images et 2 vidéos pour les tester instantanément.</p>
+        </div>
+        <button id="close-media-modal" type="button" aria-label="Fermer" class="p-2 rounded-lg hover:bg-blanc/10">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+      <div class="p-6 space-y-3 text-sm">
+        <div class="flex items-center justify-between p-3 rounded-xl bg-ivoire border border-bordeaux/15">
+          <div><p class="font-semibold text-bordeaux">Logo officiel ESGIB</p><p class="text-xs text-bordeaux-dark/70 break-all">assets/GEM_PHOTO_442EBDAE-25D6-448B-85BE-6A275A041635_L0_001_recent_photo_6A105562-51B7-46DF-8CB0-45E9934A8F00.jpg</p></div>
+          <label class="px-4 py-2 rounded-full bg-bordeaux text-blanc text-xs font-semibold cursor-pointer hover:bg-bordeaux-dark shrink-0 ml-3">Choisir<input type="file" accept="image/*" data-file-target="logo" class="hidden" /></label>
+        </div>
+        <div class="flex items-center justify-between p-3 rounded-xl bg-ivoire border border-bordeaux/15">
+          <div><p class="font-semibold text-bordeaux">Portrait Brice Loubayi</p><p class="text-xs text-bordeaux-dark/70">assets/brice-loubayi.jpg</p></div>
+          <label class="px-4 py-2 rounded-full bg-bordeaux text-blanc text-xs font-semibold cursor-pointer hover:bg-bordeaux-dark">Choisir<input type="file" accept="image/*" data-file-target="portrait" class="hidden" /></label>
+        </div>
+        <div class="flex items-center justify-between p-3 rounded-xl bg-ivoire border border-bordeaux/15">
+          <div><p class="font-semibold text-bordeaux">Photo La Coalition</p><p class="text-xs text-bordeaux-dark/70">assets/equipe-coalition.jpg</p></div>
+          <label class="px-4 py-2 rounded-full bg-bordeaux text-blanc text-xs font-semibold cursor-pointer hover:bg-bordeaux-dark">Choisir<input type="file" accept="image/*" data-file-target="equipe" class="hidden" /></label>
+        </div>
+        <div class="flex items-center justify-between p-3 rounded-xl bg-ivoire border border-bordeaux/15">
+          <div><p class="font-semibold text-bordeaux">Vidéo publicitaire ESGIB ONE</p><p class="text-xs text-bordeaux-dark/70">assets/video_1.mp4</p></div>
+          <label class="px-4 py-2 rounded-full bg-bordeaux text-blanc text-xs font-semibold cursor-pointer hover:bg-bordeaux-dark">Choisir<input type="file" accept="video/mp4,video/webm,video/quicktime" data-file-target="video-1" class="hidden" /></label>
+        </div>
+        <div class="flex items-center justify-between p-3 rounded-xl bg-ivoire border border-bordeaux/15">
+          <div><p class="font-semibold text-bordeaux">Vidéo originale de clôture</p><p class="text-xs text-bordeaux-dark/70">assets/video_2.mov</p></div>
+          <label class="px-4 py-2 rounded-full bg-bordeaux text-blanc text-xs font-semibold cursor-pointer hover:bg-bordeaux-dark">Choisir<input type="file" accept="video/quicktime,video/mp4,video/webm" data-file-target="video-2" class="hidden" /></label>
+        </div>
+        <div class="pt-3 border-t border-bordeaux/10 flex justify-end">
+          <button id="reset-media-btn" type="button" class="px-4 py-2 rounded-full border border-bordeaux text-bordeaux text-xs font-semibold hover:bg-ivoire transition">
+            Réinitialiser les médias
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODALE : ESPACE RÉSERVÉ AU BUREAU (FIREBASE)
+  ========================================================== -->
+  <div id="admin-modal" class="hidden fixed inset-0 z-[60] bg-bordeaux-dark/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+    <div class="bg-blanc w-full max-w-2xl max-h-[85vh] rounded-2xl border border-or shadow-soft flex flex-col overflow-hidden">
+      <div class="px-6 py-4 bg-bordeaux text-blanc flex items-center justify-between">
+        <div>
+          <h2 id="admin-modal-title" class="font-serif text-xl font-bold">Espace Bureau — Contributions</h2>
+          <p class="text-xs text-or">Accès réservé aux administrateurs autorisés</p>
+        </div>
+        <button id="close-admin-modal" type="button" aria-label="Fermer" class="p-2 rounded-lg hover:bg-blanc/10">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+      <div class="p-6 overflow-y-auto flex-1">
+        <div id="admin-login-box" class="space-y-4 max-w-sm mx-auto py-4">
+          <p class="text-sm text-bordeaux-dark text-center">Veuillez saisir le code d'accès du Bureau pour consulter les contributions enregistrées.</p>
+          <input id="admin-pin" type="password" placeholder="Code d'accès Bureau" class="w-full px-4 py-3 rounded-xl border border-bordeaux/20 text-sm focus:outline-none focus:ring-2 focus:ring-or" />
+          <p id="admin-login-error" class="hidden text-xs text-bordeaux font-medium"></p>
+          <button id="admin-login-submit" type="button" class="w-full py-3 rounded-full bg-bordeaux text-blanc text-sm font-semibold border border-or hover:bg-bordeaux-dark transition">
+            Consulter les contributions
+          </button>
+        </div>
+        <div id="admin-list-box" class="hidden space-y-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SCRIPTS INTERACTIFS & FIREBASE FIRESTORE
+  ========================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Les 8 axes officiels (fidélité intégrale)
+    const AXES = [
+      {
+        num: "01",
+        theme: "Vie étudiante",
+        title: "Image & Communication",
+        points: [
+          "Renforcer la visibilité de l’ESGIB ;",
+          "Informer régulièrement sur la vie de l’amicale ;",
+          "Développer une communication digitale dynamique et inclusive."
+        ]
+      },
+      {
+        num: "02",
+        theme: "Avenir & Pro",
+        title: "Partenariats & Opportunités",
+        points: [
+          "Établir des collaborations avec des entreprises et laboratoires ;",
+          "Faciliter les stages, visites d’entreprises et projets ;",
+          "Mobiliser des soutiens matériels et financiers pour les étudiants."
+        ]
+      },
+      {
+        num: "03",
+        theme: "Académique",
+        title: "Conférences & Formations",
+        points: [
+          "Organiser des conférences avec des experts du monde académique et industriel ;",
+          "Proposer des formations pratiques : logiciels, entrepreneuriat, gestion de projet, etc."
+        ]
+      },
+      {
+        num: "04",
+        theme: "Avenir & Pro",
+        title: "Mentorat & Insertion Professionnelle",
+        points: [
+          "Mettre en place un programme de mentorat : alumni et professionnels ;",
+          "Accompagner l’orientation, la rédaction de CV et la préparation aux entretiens ;",
+          "Créer un réseau d’anciens pour l’insertion professionnelle."
+        ]
+      },
+      {
+        num: "05",
+        theme: "Académique",
+        title: "Bibliothèque Améliorée & Ressources",
+        points: [
+          "Enrichir la bibliothèque en ouvrages et revues scientifiques ;",
+          "Développer un accès numérique : ressources en ligne, bases de données ;",
+          "Aménager des espaces de lecture et de travail collaboratif."
+        ]
+      },
+      {
+        num: "06",
+        theme: "Vie étudiante",
+        title: "Supervision des Structures & Clubs",
+        points: [
+          "Soutenir et encadrer les clubs et groupes étudiants, dont BIOTHINKERS ;",
+          "Harmoniser leurs activités et encourager les projets interdisciplinaires ;",
+          "Valoriser les initiatives étudiantes et le leadership."
+        ]
+      },
+      {
+        num: "07",
+        theme: "Gouvernance",
+        title: "Fonds de l’Amicale & Transparence",
+        points: [
+          "Mettre en place une gestion transparente et régulière des fonds ;",
+          "Publier des rapports d’activités et financiers périodiques ;",
+          "Financer les projets étudiants, activités et aides sociales."
+        ]
+      },
+      {
+        num: "08",
+        theme: "Innovation",
+        title: "Digitalisation & Technicité — ESGIB ONE",
+        points: [
+          "Déployer la plateforme ESGIB ONE, un hub digital 100% ESGIB ;",
+          "Centraliser les ressources académiques, services et communications ;",
+          "Offrir : E-Lab virtuel, supports de cours, annonces, opportunités [stages, bourses, concours] et communauté étudiante."
+        ]
+      }
+    ];
+
+    const EVENTS = [
+      { title: "Journée d'Intégration", desc: "Rencontre et brassage entre toutes les classes (L1, L2, L3), échanges avec les Alumni, animations et ambiance festive." },
+      { title: "Journées Spéciales à Thème", desc: "Journées Scientifique, Sportive, Culturelle, Artistique et de Santé ; sensibilisations, concours et visites pédagogiques." },
+      { title: "Semaine Scientifique", desc: "Conférences, tables rondes, présentation des projets étudiants, expositions et promotion de la recherche." },
+      { title: "Cérémonie de Graduation", desc: "Célébration officielle des diplômés (L3) de l’ESGIB, remise des attestations et valorisation des meilleurs parcours." },
+      { title: "Mois à Thème", desc: "Chaque mois, un thème sociétal, scientifique ou professionnel avec conférences, ateliers et implication des clubs." },
+      { title: "Actions Citoyennes & Sociales", desc: "Dons de sang, campagnes de santé, actions environnementales et initiatives solidaires pour les étudiants." },
+      { title: "Forums & Rencontres Pro", desc: "Forum des métiers, rencontres avec des Alumni et entreprises, ateliers CV, orientation et entrepreneuriat." },
+      { title: "Compétitions & Vie Associative", desc: "Tournois sportifs inter-classes, concours scientifiques, compétitions culturelles et soutien aux clubs (dont BIOTHINKERS)." }
+    ];
+
+    const SPACES = [
+      {
+        id: "academique",
+        title: "Espace Académique",
+        items: [
+          "Filières et classes : GB, GIC, GIA, QHSE — L1, L2, L3",
+          "Supports de cours et ressources pédagogiques",
+          "Anciens sujets et examens",
+          "Emplois du temps"
+        ]
+      },
+      {
+        id: "elab",
+        title: "E-Lab Virtuel",
+        items: [
+          "Microbiologie et bactériologie",
+          "Biologie moléculaire et génétique",
+          "Biologie cellulaire et cytologie",
+          "Biochimie et modélisation"
+        ]
+      },
+      {
+        id: "connect",
+        title: "ESGIB Connect",
+        items: [
+          "Messagerie entre étudiants",
+          "Partage de fichiers, images et audios",
+          "Groupes, clubs et associations",
+          "Échanges avec les Alumni",
+          "Mentorat et accompagnement"
+        ]
+      },
+      {
+        id: "opportunites",
+        title: "Opportunités & Avenir",
+        items: [
+          "Stages et emplois",
+          "Bourses et concours",
+          "Orientation académique et professionnelle",
+          "Insertion et suivi de carrière",
+          "Passeport de compétences et projets"
+        ]
+      },
+      {
+        id: "incubateur",
+        title: "Incubateur de Projets",
+        items: [
+          "Accompagnement des idées et initiatives étudiantes",
+          "Développement de projets innovants",
+          "Soutien à l'entrepreneuriat étudiant : conseils, outils, réseau"
+        ]
+      },
+      {
+        id: "smartcampus",
+        title: "Smart Campus & Services",
+        items: [
+          "Actualités et annonces officielles",
+          "Notifications personnalisées",
+          "Événements (journées, semaines, compétitions, formations, etc.)",
+          "Demandes de documents (attestations, relevés, etc.)",
+          "Réclamations et suivi"
+        ]
+      }
+    ];
+
+    // Affichage des filtres et des 8 axes du programme
+    const filtersContainer = document.getElementById("programme-filters");
+    const axesGrid = document.getElementById("axes-grid");
+    const themes = ["Tous", ...new Set(AXES.map(a => a.theme))];
+    let activeTheme = "Tous";
+
+    function renderFilters() {
+      filtersContainer.innerHTML = themes.map(theme => `
+        <button
+          type="button"
+          data-theme="${theme}"
+          class="px-4 py-2 rounded-full text-xs font-semibold border transition ${
+            theme === activeTheme
+              ? "bg-bordeaux text-blanc border-or"
+              : "bg-ivoire text-bordeaux-dark border-bordeaux/20 hover:border-or"
+          }"
+        >${theme}</button>
+      `).join("");
+
+      filtersContainer.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeTheme = btn.dataset.theme;
+          renderFilters();
+          renderAxes();
+        });
+      });
+    }
+
+    function renderAxes() {
+      const list = activeTheme === "Tous" ? AXES : AXES.filter(a => a.theme === activeTheme);
+      axesGrid.innerHTML = list.map(axis => `
+        <article class="card-hover rounded-2xl bg-ivoire p-6 sm:p-7 border border-or/50 shadow-soft flex flex-col gap-4">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <span class="w-11 h-11 rounded-full bg-bordeaux text-or font-serif font-bold text-lg flex items-center justify-center shrink-0 border border-or">${axis.num}</span>
+              <div>
+                <p class="text-[10px] uppercase tracking-[0.16em] text-or font-semibold">${axis.theme}</p>
+                <h3 class="font-serif text-xl font-bold text-bordeaux leading-snug">${axis.title}</h3>
+              </div>
+            </div>
+          </div>
+          <ul class="space-y-2 text-sm text-bordeaux-dark/90">
+            ${axis.points.map(pt => `<li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-or mt-2 shrink-0"></span><span>${pt}</span></li>`).join("")}
+          </ul>
+        </article>
+      `).join("");
+    }
+
+    renderFilters();
+    renderAxes();
+
+    // Affichage des 8 activités annexes & événements majeurs
+    const eventsGrid = document.getElementById("events-grid");
+    eventsGrid.innerHTML = EVENTS.map(ev => `
+      <article class="card-hover rounded-2xl bg-blanc p-6 border border-or/45 shadow-soft flex flex-col gap-2.5">
+        <h3 class="font-serif text-lg font-bold text-bordeaux leading-snug">${ev.title}</h3>
+        <div class="w-8 h-[1.5px] bg-or"></div>
+        <p class="text-sm text-bordeaux-dark/80 leading-relaxed">${ev.desc}</p>
+      </article>
+    `).join("");
+
+    // Onglets interactifs des 6 espaces ESGIB ONE
+    const esgibTabs = document.getElementById("esgib-tabs");
+    const esgibPanel = document.getElementById("esgib-tab-panel");
+    let activeSpaceId = SPACES[0].id;
+
+    function renderSpaceTabs() {
+      esgibTabs.innerHTML = SPACES.map(space => `
+        <button
+          type="button"
+          role="tab"
+          aria-selected="${space.id === activeSpaceId}"
+          data-space="${space.id}"
+          class="px-4 py-2.5 rounded-full text-xs font-semibold border transition ${
+            space.id === activeSpaceId
+              ? "bg-bordeaux text-blanc border-or shadow-soft"
+              : "bg-ivoire text-bordeaux-dark border-bordeaux/20 hover:border-or"
+          }"
+        >${space.title}</button>
+      `).join("");
+
+      esgibTabs.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeSpaceId = btn.dataset.space;
+          renderSpaceTabs();
+          renderSpacePanel();
+        });
+      });
+    }
+
+    function renderSpacePanel() {
+      const space = SPACES.find(s => s.id === activeSpaceId) || SPACES[0];
+      esgibPanel.innerHTML = `
+        <div class="rounded-2xl bg-ivoire p-7 sm:p-9 border border-or shadow-soft">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-or/35">
+            <h3 class="font-serif text-2xl font-bold text-bordeaux">${space.title}</h3>
+            <span class="text-[11px] uppercase tracking-[0.16em] text-or font-semibold">ESGIB ONE</span>
+          </div>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-5 text-sm text-bordeaux-dark">
+            ${space.items.map(item => `<li class="flex items-start gap-2.5"><span class="text-or font-bold">✦</span><span>${item}</span></li>`).join("")}
+          </ul>
+        </div>
+      `;
+    }
+
+    renderSpaceTabs();
+    renderSpacePanel();
+
+    // Menu mobile déroulant
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const iconOpen = document.getElementById("icon-open");
+    const iconClose = document.getElementById("icon-close");
+    mobileMenuBtn.addEventListener("click", () => {
+      const isHidden = mobileMenu.classList.toggle("hidden");
+      mobileMenuBtn.setAttribute("aria-expanded", String(!isHidden));
+      iconOpen.classList.toggle("hidden", !isHidden);
+      iconClose.classList.toggle("hidden", isHidden);
+    });
+
+    // Tiroir de prévisualisation des médias locaux + sauvegarde automatique
+    const mediaModal = document.getElementById("media-modal");
+    document.getElementById("open-media-drawer-btn").addEventListener("click", () => mediaModal.classList.remove("hidden"));
+    document.getElementById("close-media-modal").addEventListener("click", () => mediaModal.classList.add("hidden"));
+    mediaModal.addEventListener("click", e => { if (e.target === mediaModal) mediaModal.classList.add("hidden"); });
+
+    const MEDIA_STORAGE_PREFIX = "esgib_media_";
+    const IMAGE_TARGETS = ["logo", "portrait", "equipe"];
+
+    function applyImageToTarget(target, src) {
+      document.querySelectorAll(`[data-media="${target}"]`).forEach(el => {
+        if (el.tagName !== "IMG") return;
+        el.src = src;
+        el.classList.remove("hidden");
+        el.nextElementSibling?.classList.add("hidden");
+      });
+      document.querySelectorAll(`[data-badge="${target}"]`).forEach(badge => {
+        badge.classList.remove("hidden");
+      });
+    }
+
+    function compressImageToDataURL(file, maxWidth = 1080, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Restaurer les images sauvegardées au chargement de la page
+    IMAGE_TARGETS.forEach(target => {
+      try {
+        const saved = localStorage.getItem(MEDIA_STORAGE_PREFIX + target);
+        if (saved) applyImageToTarget(target, saved);
+      } catch (err) {
+        console.warn("Lecture localStorage impossible:", err);
+      }
+    });
+
+    document.querySelectorAll("input[data-file-target]").forEach(input => {
+      input.addEventListener("change", async e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const target = input.dataset.fileTarget;
+
+        if (IMAGE_TARGETS.includes(target)) {
+          try {
+            const maxW = target === "logo" ? 400 : 1080;
+            const dataUrl = await compressImageToDataURL(file, maxW, 0.82);
+            applyImageToTarget(target, dataUrl);
+            try {
+              localStorage.setItem(MEDIA_STORAGE_PREFIX + target, dataUrl);
+            } catch (quotaErr) {
+              console.warn("Quota localStorage atteint, affichage temporaire conservé.");
+            }
+          } catch (err) {
+            const fallbackUrl = URL.createObjectURL(file);
+            applyImageToTarget(target, fallbackUrl);
+          }
+        } else {
+          const url = URL.createObjectURL(file);
+          document.querySelectorAll(`[data-media="${target}"]`).forEach(el => {
+            if (el.tagName === "VIDEO") {
+              // Remplacer les anciennes balises <source> pour forcer le navigateur à lire le nouveau fichier
+              el.querySelectorAll("source").forEach(s => s.remove());
+              el.src = url;
+              el.classList.remove("hidden");
+              el.load();
+              el.play().catch(() => {});
+            }
+          });
+          document.querySelectorAll(`[data-video-overlay="${target}"]`).forEach(ov => ov.classList.add("hidden"));
+          document.querySelectorAll(`[data-badge="${target}"]`).forEach(b => b.classList.remove("hidden"));
+        }
+        input.value = "";
+      });
+    });
+
+    // Détection automatique si les fichiers vidéo existent déjà dans assets/
+    ["video-1", "video-2"].forEach(target => {
+      document.querySelectorAll(`video[data-media="${target}"]`).forEach(vid => {
+        vid.addEventListener("loadedmetadata", () => {
+          vid.classList.remove("hidden");
+          document.querySelectorAll(`[data-video-overlay="${target}"]`).forEach(ov => ov.classList.add("hidden"));
+          document.querySelectorAll(`[data-badge="${target}"]`).forEach(b => b.classList.remove("hidden"));
+        });
+      });
+    });
+
+    // Réinitialiser les médias sauvegardés
+    document.getElementById("reset-media-btn").addEventListener("click", () => {
+      IMAGE_TARGETS.forEach(target => {
+        try { localStorage.removeItem(MEDIA_STORAGE_PREFIX + target); } catch (_) {}
+      });
+      location.reload();
+    });
+    document.querySelectorAll(".mobile-link").forEach(l => l.addEventListener("click", () => {
+      mobileMenu.classList.add("hidden");
+      iconOpen.classList.remove("hidden");
+      iconClose.classList.add("hidden");
+    }));
+
+    // Apparitions discrètes au défilement
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add("is-visible");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+    // Barre de progression de lecture & bouton retour en haut
+    const progressBar = document.getElementById("scroll-progress");
+    const backToTopBtn = document.getElementById("back-to-top");
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      progressBar.style.width = pct + "%";
+
+      const showTop = scrollTop > 420;
+      backToTopBtn.classList.toggle("opacity-0", !showTop);
+      backToTopBtn.classList.toggle("pointer-events-none", !showTop);
+      backToTopBtn.classList.toggle("translate-y-3", !showTop);
+    }, { passive: true });
+
+    backToTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Mise en surbrillance de la section active dans la barre de navigation
+    const navLinks = Array.from(document.querySelectorAll('#desktop-nav a[href^="#"]'));
+    const sections = navLinks.map(l => document.querySelector(l.getAttribute("href"))).filter(Boolean);
+    const navObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const id = "#" + entry.target.id;
+        navLinks.forEach(link => link.classList.toggle("nav-active", link.getAttribute("href") === id));
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    sections.forEach(sec => navObserver.observe(sec));
+
+    // Firebase Auth & Firestore
+    const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+    let db = null;
+    let auth = null;
+    async function setupFirebase() {
+      if (typeof __firebase_config === "undefined") return;
+      try {
+        const config = typeof __firebase_config === "string" ? JSON.parse(__firebase_config) : __firebase_config;
+        if (!config || typeof config !== "object") return;
+        const app = initializeApp(config);
+        auth = getAuth(app);
+        db = getFirestore(app);
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+      } catch (err) {
+        console.warn("Firebase non initialisé:", err?.message || err);
+      }
+    }
+    setupFirebase().catch(err => console.warn("Erreur init Firebase:", err));
+
+    // Prévention des rejets de promesses non gérés dans l'aperçu
+    window.addEventListener("unhandledrejection", event => {
+      event.preventDefault();
+      console.warn("Promesse interceptée:", event.reason);
+    });
+
+    const form = document.getElementById("contribution-form");
+    const feedback = document.getElementById("contrib-feedback");
+    const submitBtn = document.getElementById("contrib-submit-btn");
+
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      const filiere = document.getElementById("contrib-filiere").value;
+      const niveau = document.getElementById("contrib-niveau").value;
+      const categorie = document.getElementById("contrib-categorie").value;
+      const message = document.getElementById("contrib-message").value.trim();
+
+      if (!filiere || !niveau || !categorie || message.length < 10) {
+        feedback.textContent = "Veuillez remplir tous les champs obligatoires (message de 10 caractères minimum).";
+        feedback.className = "rounded-xl p-4 border border-bordeaux bg-blanc text-bordeaux text-sm";
+        feedback.classList.remove("hidden");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Envoi en cours...";
+      try {
+        if (!db || !auth?.currentUser) throw new Error("Base de données non connectée dans cet aperçu.");
+        await addDoc(collection(db, "artifacts", appId, "public", "data", "contributions_esgib"), {
+          nom: anon.checked ? "Anonyme" : nameEl.value.trim() || "Non renseigné",
+          email: anon.checked ? "Anonyme" : emailEl.value.trim() || "Non renseigné",
+          filiere,
+          niveau,
+          categorie,
+          message,
+          userId: auth.currentUser.uid,
+          createdAt: serverTimestamp()
+        });
+        form.reset();
+        nameEl.disabled = false;
+        emailEl.disabled = false;
+        feedback.textContent = "Merci ! Votre contribution a bien été enregistrée pour l’avenir de l’ESGIB.";
+        feedback.className = "rounded-xl p-4 border border-or bg-blanc text-bordeaux-dark text-sm";
+        feedback.classList.remove("hidden");
+      } catch (err) {
+        feedback.textContent = "Erreur : " + err.message;
+        feedback.className = "rounded-xl p-4 border border-bordeaux bg-blanc text-bordeaux text-sm";
+        feedback.classList.remove("hidden");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Envoyer ma contribution";
+      }
+    });
+
+    // Modale Espace Bureau
+    const adminModal = document.getElementById("admin-modal");
+    const adminLoginBox = document.getElementById("admin-login-box");
+    const adminListBox = document.getElementById("admin-list-box");
+    const adminPin = document.getElementById("admin-pin");
+    const adminError = document.getElementById("admin-login-error");
+    document.getElementById("open-admin-btn").addEventListener("click", () => adminModal.classList.remove("hidden"));
+    document.getElementById("close-admin-modal").addEventListener("click", () => adminModal.classList.add("hidden"));
+    adminModal.addEventListener("click", e => { if (e.target === adminModal) adminModal.classList.add("hidden"); });
+
+    document.getElementById("admin-login-submit").addEventListener("click", () => {
+      if (adminPin.value.trim() !== "ESGIB2026") {
+        adminError.textContent = "Code d'accès incorrect (indice démo : ESGIB2026).";
+        adminError.classList.remove("hidden");
+        return;
+      }
+      adminError.classList.add("hidden");
+      adminLoginBox.classList.add("hidden");
+      adminListBox.classList.remove("hidden");
+      if (!db || !auth?.currentUser) {
+        adminListBox.innerHTML = `<p class="text-sm text-bordeaux-dark/70 text-center py-6">Base de données non connectée dans cet aperçu.</p>`;
+        return;
+      }
+      onSnapshot(
+        collection(db, "artifacts", appId, "public", "data", "contributions_esgib"),
+        snap => {
+          const docs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          if (!docs.length) {
+            adminListBox.innerHTML = `<p class="text-sm text-bordeaux-dark/70 text-center py-6">Aucune contribution enregistrée pour le moment.</p>`;
+            return;
+          }
+          adminListBox.innerHTML = docs.map(d => `
+            <div class="p-4 rounded-xl bg-ivoire border border-or/45 space-y-1.5 text-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-semibold text-bordeaux">${d.nom || "Anonyme"}</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-bordeaux text-blanc">${d.filiere} • ${d.niveau} • ${d.categorie}</span>
+              </div>
+              <p class="text-bordeaux-dark/90 leading-relaxed">${d.message}</p>
+            </div>
+          `).join("");
+        },
+        err => {
+          adminListBox.innerHTML = `<p class="text-sm text-bordeaux">Erreur de lecture : ${err.message}</p>`;
+        }
+      );
+    });
+  </script>
+</body>
+</html>
